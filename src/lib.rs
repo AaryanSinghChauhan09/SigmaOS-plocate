@@ -1,7 +1,7 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS-plocate - Indexed File Name Search component
 // plocate-style fast filename search using a prebuilt index database,
-// inspired by Arch's plocate package (locate/mlocate successor).
+// SigmaOS-native component's plocate package (locate/mlocate successor).
 
 use std::collections::HashMap;
 use std::fmt;
