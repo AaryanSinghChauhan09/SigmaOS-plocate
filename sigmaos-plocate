@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# sigmaos-plocate — plocate/mlocate file-name database for SigmaOS.
+# Wraps updatedb(8) + plocate(1)/locate(1) with freshness checks.
+# Inspired by `locate`, GNOME Tracker search, and baloo.
+#
+# Commands:
+#   sigmaos-plocate update [PATHS...]   Rebuild the filename DB
+#   sigmaos-plocate QUERY [LIMIT]       Search filenames (default limit 20)
+#   sigmaos-plocate which BINARY        Locate an installed binary
+#   sigmaos-plocate status              DB freshness + size
+#   -h, --help                          Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 no locate backend.
+
+set -u
+PROG="sigmaos-plocate"
+LOCATE="${SIGMAOS_LOCATE:-plocate}"
+UPDATEDB="${SIGMAOS_UPDATEDB:-updatedb}"
+DB="${SIGMAOS_LOCATE_DB:-/var/lib/plocate/plocate.db}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  update [PATHS...]   Rebuild filename database (sudo for system DB)
+  QUERY [LIMIT]       Find files by name pattern (limit default 20)
+  which BINARY        Locate a command's binary path
+  status              DB age, size, backend
+  -h, --help          Show this help
+EOF
+}
+
+have_backend() {
+    command -v "$LOCATE" >/dev/null 2>&1 || command -v locate >/dev/null 2>&1 || {
+        echo "$PROG: neither plocate nor locate installed (sudo pacman -S plocate)" >&2; return 2; }
+}
+locate_bin() { command -v "$LOCATE" >/dev/null 2>&1 && echo "$LOCATE" || echo locate; }
+
+cmd_update() {
+    have_backend || return 2
+    command -v "$UPDATEDB" >/dev/null 2>&1 || {
+        echo "$PROG: updatedb not found (install plocate)" >&2; return 2; }
+    echo "$PROG: rebuilding database (sudo)..."
+    ${SIGMAOS_SUDO:-sudo} "$UPDATEDB" "$@" && echo "database updated"
+}
+
+cmd_query() {
+    have_backend || return 2
+    local q="${1:-}" limit="${2:-20}"
+    [[ -n "$q" ]] || { echo "Usage: $PROG QUERY [LIMIT]" >&2; return 1; }
+    "$(locate_bin)" "$q" 2>/dev/null | head -"$limit"
+}
+
+cmd_which() {
+    have_backend || return 2
+    local b="${1:-}"
+    [[ -n "$b" ]] || { echo "Usage: $PROG which BINARY" >&2; return 1; }
+    "$(locate_bin)" "/$b" 2>/dev/null | grep -E 'bin|sbin' | head -5
+}
+
+cmd_status() {
+    local bin; bin=$(locate_bin 2>/dev/null || echo "none")
+    echo "Backend: $bin"
+    for db in "$DB" /var/lib/mlocate/mlocate.db; do
+        [[ -f "$db" ]] && {
+            echo "DB: $db"
+            stat -c '  size: %s bytes' "$db"
+            stat -c '  modified: %y' "$db" | cut -d. -f1
+        }
+    done
+}
+
+case "${1:-status}" in
+    update)  shift; cmd_update "$@" ;;
+    which)   shift; cmd_which "$@" ;;
+    status)  cmd_status ;;
+    ""|help) usage; exit 0 ;;
+    *)       cmd_query "$@" ;;
+esac

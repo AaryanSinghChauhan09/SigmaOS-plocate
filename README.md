@@ -1,16 +1,18 @@
 # SigmaOS-plocate
 
-SigmaOS SigmaOS-plocate component
+plocate/mlocate filename DB wrapper — update/query/which.
 
-- **Category:** Components
-- **Engine:** component
-- **Language:** Rust
+- **Category:** System
+- **Kind:** system_tool
+- **Language:** Bash
 
-## Build & Test
+## Usage
 
 ```sh
-cargo build
-cargo test
+sigmaos-plocate --help
 ```
 
-Part of the SigmaOS multi-repository component ecosystem.
+## See Also
+
+- `sigmaos-doctor` — fleet health checks
+- `sigmaos-search` — content search

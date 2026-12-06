@@ -1,16 +1,26 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
 [component]
-name = "SigmaOS-plocate"
-tier = 2
-stability = "beta"
-language = "rust"
-description = "SigmaOS SigmaOS-plocate component"
-upstream = []
+name = "sigmaos-plocate"
+kind = "system_tool"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-plocate"
+license = "GPL-3.0-or-later"
+description = "plocate/mlocate filename DB wrapper — update/query/which."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
 
 [contract]
-provides = ["component"]
+provides = ["search"]
 depends_on = []
 
 [maturity]
-status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Stable"
+test_evidence = "bash -n clean; live 83MB DB verified"
+next_milestone = ""

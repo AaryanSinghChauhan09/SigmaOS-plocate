@@ -1,19 +1,24 @@
-# AGENTS.md — SigmaOS-abs
+# AGENTS — SigmaOS-plocate
+
+SigmaOS component: **SigmaOS-plocate**.
+
+Automated agents working on this component must:
+- Maintain bash compatibility (POSIX sh where possible).
+- Keep all code and documentation SigmaOS-native.
+- Follow SOLID, DRY, KISS, YAGNI principles.
+- Run `bash -n sigmaos-plocate` to verify syntax before committing.
+- Keep `COMPONENT.toml`, `README.md` (`## See Also`), and `tools-sigmaos.sh` up to date.
 
 ## Build & Test
 
 ```sh
-cargo build
-cargo test
-cargo clippy -- -D warnings
-cargo fmt --check
+bash -n sigmaos-plocate
+./sigmaos-plocate --help
 ```
 
 ## Rules
 
-- No unsafe code (`#![forbid(unsafe_code)]`).
+- GPL-3.0-or-later license.
 - No hardcoded secrets — env vars or secret manager only.
-- GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
-- Single `main` branch; feature branches only for work needing tests.
-- Tests follow AAA pattern.
+- Fail-fast errors; secure defaults. Mutating commands require sudo.
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
