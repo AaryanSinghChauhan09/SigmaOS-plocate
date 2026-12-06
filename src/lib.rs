@@ -5,7 +5,7 @@
 
 use std::collections::HashMap;
 use std::fmt;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 // ============================================================================
@@ -85,7 +85,7 @@ impl SearchQuery {
     }
 
     /// Convert glob pattern to regex-like matcher
-    fn matches(&self, path: &PathBuf) -> bool {
+    fn matches(&self, path: &Path) -> bool {
         let path_str = if self.basename_only {
             path.file_name()
                 .map(|n| n.to_string_lossy().to_string())
@@ -116,12 +116,16 @@ impl SearchQuery {
 fn glob_match(pattern: &str, text: &str) -> bool {
     // Simple glob: * matches any chars, ? matches single char
     fn inner(p: &[u8], t: &[u8]) -> bool {
-        if p.is_empty() { return t.is_empty(); }
+        if p.is_empty() {
+            return t.is_empty();
+        }
         match p[0] {
             b'*' => {
                 // * matches zero or more chars
                 for i in 0..=t.len() {
-                    if inner(&p[1..], &t[i..]) { return true; }
+                    if inner(&p[1..], &t[i..]) {
+                        return true;
+                    }
                 }
                 false
             }
@@ -173,8 +177,12 @@ impl LocateDb {
         // Index by parent directory
         if let Some(parent) = entry.path.parent() {
             let dir = parent.to_string_lossy().to_string();
-            self.dir_index.lock().unwrap()
-                .entry(dir).or_default().push(idx);
+            self.dir_index
+                .lock()
+                .unwrap()
+                .entry(dir)
+                .or_default()
+                .push(idx);
         }
         entries.push(entry);
         *self.entry_count.lock().unwrap() = entries.len();
@@ -254,7 +262,10 @@ impl LocateDb {
     /// Estimate index size in bytes
     pub fn size_bytes(&self) -> usize {
         let entries = self.entries.lock().unwrap();
-        entries.iter().map(|e| e.path.to_string_lossy().len() + 32).sum()
+        entries
+            .iter()
+            .map(|e| e.path.to_string_lossy().len() + 32)
+            .sum()
     }
 }
 
@@ -298,7 +309,7 @@ impl DbBuilder {
     }
 
     /// Whether a path should be excluded
-    pub fn is_excluded(&self, path: &PathBuf) -> bool {
+    pub fn is_excluded(&self, path: &Path) -> bool {
         self.exclude_paths.iter().any(|ex| path.starts_with(ex))
     }
 
@@ -318,7 +329,9 @@ impl DbBuilder {
 }
 
 impl Default for DbBuilder {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 // ============================================================================
@@ -404,7 +417,10 @@ mod tests {
     fn test_limit() {
         let db = LocateDb::new(PathBuf::from("/tmp/test.db"));
         for i in 0..100 {
-            db.add(IndexEntry::new(PathBuf::from(format!("/usr/bin/tool{}", i))));
+            db.add(IndexEntry::new(PathBuf::from(format!(
+                "/usr/bin/tool{}",
+                i
+            ))));
         }
         db.mark_built();
 
