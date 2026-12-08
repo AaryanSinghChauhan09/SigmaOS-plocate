@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS-plocate - Indexed File Name Search component
 // plocate-style fast filename search using a prebuilt index database,

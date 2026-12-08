@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! sigmaos-plocate — indexed filename search (locate/updatedb).
 //!
 //! Commands:
