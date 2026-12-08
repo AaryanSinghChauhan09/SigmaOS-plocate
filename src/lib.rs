@@ -209,7 +209,7 @@ impl LocateDb {
 
     /// Add an entry to the database
     pub fn add(&self, entry: IndexEntry) {
-        let mut entries = self.entries.lock().unwrap();
+        let mut entries = self.entries.lock().unwrap_or_else(|e| e.into_inner());
         let idx = entries.len();
         // Index by parent directory
         if let Some(parent) = entry.path.parent() {
@@ -222,7 +222,7 @@ impl LocateDb {
                 .push(idx);
         }
         entries.push(entry);
-        *self.entry_count.lock().unwrap() = entries.len();
+        *self.entry_count.lock().unwrap_or_else(|e| e.into_inner()) = entries.len();
     }
 
     /// Bulk add entries
@@ -234,10 +234,10 @@ impl LocateDb {
 
     /// Search the database
     pub fn search(&self, query: &SearchQuery) -> Vec<PathBuf> {
-        if !*self.built.lock().unwrap() {
+        if !*self.built.lock().unwrap_or_else(|e| e.into_inner()) {
             return Vec::new();
         }
-        let entries = self.entries.lock().unwrap();
+        let entries = self.entries.lock().unwrap_or_else(|e| e.into_inner());
         let mut results = Vec::new();
         for entry in entries.iter() {
             if query.matches(&entry.path) {
@@ -252,10 +252,10 @@ impl LocateDb {
 
     /// Search with full entry info
     pub fn search_entries(&self, query: &SearchQuery) -> Vec<IndexEntry> {
-        if !*self.built.lock().unwrap() {
+        if !*self.built.lock().unwrap_or_else(|e| e.into_inner()) {
             return Vec::new();
         }
-        let entries = self.entries.lock().unwrap();
+        let entries = self.entries.lock().unwrap_or_else(|e| e.into_inner());
         let mut results = Vec::new();
         for entry in entries.iter() {
             if query.matches(&entry.path) {
@@ -270,25 +270,31 @@ impl LocateDb {
 
     /// Mark database as built
     pub fn mark_built(&self) {
-        *self.built.lock().unwrap() = true;
+        *self.built.lock().unwrap_or_else(|e| e.into_inner()) = true;
     }
 
     /// Check if database is built
     pub fn is_built(&self) -> bool {
-        *self.built.lock().unwrap()
+        *self.built.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     /// Get entry count
     pub fn count(&self) -> usize {
-        *self.entry_count.lock().unwrap()
+        *self.entry_count.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     /// Clear the database
     pub fn clear(&self) {
-        self.entries.lock().unwrap().clear();
-        self.dir_index.lock().unwrap().clear();
-        *self.entry_count.lock().unwrap() = 0;
-        *self.built.lock().unwrap() = false;
+        self.entries
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clear();
+        self.dir_index
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clear();
+        *self.entry_count.lock().unwrap_or_else(|e| e.into_inner()) = 0;
+        *self.built.lock().unwrap_or_else(|e| e.into_inner()) = false;
     }
 
     /// Get database path
@@ -298,14 +304,22 @@ impl LocateDb {
 
     /// Iterate all entries (snapshot order = insertion order).
     pub fn entries(&self) -> Vec<IndexEntry> {
-        self.entries.lock().unwrap().clone()
+        self.entries
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clone()
     }
 
     /// Persist the database to `path` in `SIGMAPLOC1` line format:
     /// `P <hexpath> <size> <mtime> <is_dir> <is_symlink> <mode>`.
     pub fn save_to(&self, path: &std::path::Path) -> std::io::Result<()> {
         let mut out = String::from("SIGMAPLOC1\n");
-        for e in self.entries.lock().unwrap().iter() {
+        for e in self
+            .entries
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .iter()
+        {
             out.push_str(&format!(
                 "P {} {} {} {} {} {:o}\n",
                 hex_encode(e.path.to_string_lossy().as_bytes()),
@@ -369,7 +383,7 @@ impl LocateDb {
 
     /// Estimate index size in bytes
     pub fn size_bytes(&self) -> usize {
-        let entries = self.entries.lock().unwrap();
+        let entries = self.entries.lock().unwrap_or_else(|e| e.into_inner());
         entries
             .iter()
             .map(|e| e.path.to_string_lossy().len() + 32)
