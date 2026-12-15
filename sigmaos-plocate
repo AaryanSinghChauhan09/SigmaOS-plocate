@@ -74,6 +74,6 @@ case "${1:-status}" in
     update)  shift; cmd_update "$@" ;;
     which)   shift; cmd_which "$@" ;;
     status)  cmd_status ;;
-    ""|help) usage; exit 0 ;;
+    ""|help|-h|--help) usage; exit 0 ;;
     *)       cmd_query "$@" ;;
 esac
