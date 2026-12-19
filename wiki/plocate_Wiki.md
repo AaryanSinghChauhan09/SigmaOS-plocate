@@ -1,47 +1,31 @@
 # SigmaOS-plocate Component Wiki
 
-## Overview
-SigmaOS-plocate provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+plocate/mlocate filename DB wrapper — update/query/which
 
-## Principles
-- **Single Responsibility**: Each component has a single well-defined purpose
-- **SigmaOS-plocate Abstraction**: Clear abstraction over the component's APIs and functionality
-- **Fail-Fast on SigmaOS-plocate Initialization Errors**: Fail-fast principle for initialization errors
-- **Deterministic SigmaOS-plocate Setup**: Deterministic initialization and configuration
-- **Clear Abstraction Over SigmaOS-plocate APIs**: Well-defined, clear APIs
-- **Composition over Inheritance for SigmaOS-plocate extensions**: Use composition patterns for extensions
+## Component contract
 
-## Architecture
-SigmaOS-plocate follows a SigmaOS-plocate pattern:
-- **SigmaOS-plocate Core**: Provides SigmaOS-plocate support, SigmaOS-plocate management, and SigmaOS-plocate tracking
-- **Management**: Supports SigmaOS-plocate management, SigmaOS-plocate configuration, and SigmaOS-plocate lifecycle
-- **Tracking**: Supports SigmaOS-plocate status, SigmaOS-plocate tracking, and SigmaOS-plocate lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-plocate configurations or unsupported SigmaOS-plocate types
+- **Provides:** search
+- **Maturity:** Stable
 
-## API
-The component provides the following public APIs:
-- Manage a SigmaOS-plocate by given configuration
-- Register a SigmaOS-plocate by given name
-- Get SigmaOS-plocate status and SigmaOS-plocate availability
-- Track SigmaOS-plocate management and SigmaOS-plocate tracking
-- Error types for SigmaOS-plocate failure scenarios or unsupported SigmaOS-plocate types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-plocate configuration
-2. **Act**: Execute the code under test (SigmaOS-plocate init, SigmaOS-plocate management)
-3. **Assert**: Verify the expected SigmaOS-plocate results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-## Development
-- Follows best practices with clear abstraction boundaries
-- SigmaOS-plocate initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-plocate failure scenarios
-- Unit tests provided for SigmaOS-plocate management and configuration
-- Integration tests for full SigmaOS-plocate system with actual SigmaOS-plocate integration
+## Development & verification
 
-## TODO
-- Add support for additional SigmaOS-plocate types
-- Expand SigmaOS-plocate capabilities (SigmaOS-plocate features, SigmaOS-plocate configurations, SigmaOS-plocate tracking)
-- Add lifecycle features (SigmaOS-plocate tracking, SigmaOS-plocate lifecycle, SigmaOS-plocate propagation)
-- Create integration tests with actual SigmaOS-plocate systems and SigmaOS-plocate integration
-- Implement SigmaOS-plocate persistence and SigmaOS-plocate state management
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-plocate-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
+
+## See Also
+
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*
