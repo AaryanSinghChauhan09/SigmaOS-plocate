@@ -1,6 +1,6 @@
 ---
 name: sigmaos-plocate-maintenance
-description: Maintain SigmaOS-plocate (sigmaos): plocate/mlocate filename DB wrapper — update/query/which.
+description: "Maintain SigmaOS-plocate (sigmaos): plocate/mlocate filename DB wrapper — update/query/which."
 ---
 
 # SigmaOS-plocate Maintenance & Parity Skill
