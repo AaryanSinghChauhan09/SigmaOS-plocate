@@ -14,6 +14,11 @@ Automated agents working on this component must:
 ```sh
 bash -n sigmaos-plocate
 ./sigmaos-plocate --help
+# Rust crate (src/ + Cargo.toml) — real implementation alongside the shell tool
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
 ## Rules
