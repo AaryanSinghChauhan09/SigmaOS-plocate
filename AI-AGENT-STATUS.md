@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-plocate
 - **Description:** plocate/mlocate filename DB wrapper — update/query/which.
-- **Implementation:** Rust — 3 source file(s), ~1095 LOC + 1 shell script(s), ~77 LOC + shell tool(s): `sigmaos-plocate`
+- **Implementation:** Rust — 3 source file(s), ~1095 LOC + 1 shell script(s), ~78 LOC + shell tool(s): `sigmaos-plocate`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** chore: sync Cargo.toml description from component manifest (2026-12-22)
+- **Last commit:** fix: define root before repo_of so check resolves deps under set -u (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
