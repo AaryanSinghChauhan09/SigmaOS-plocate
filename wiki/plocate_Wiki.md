@@ -4,7 +4,7 @@ plocate/mlocate filename DB wrapper — update/query/which
 
 ## Component contract
 
-- **Provides:** search
+- **Provides:** `search`
 - **Maturity:** Stable
 
 ## Engineering principles
