@@ -2,7 +2,7 @@
 
 - **Description:** plocate/mlocate filename DB wrapper — update/query/which.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
+- **Language:** rust · **Maturity:** Stable
 - **Implementation:** Rust crate — 2 source file(s), ~1085 non-empty LOC + shell tool(s): `sigmaos-plocate`
 - **Tests:** `tests/` present
 - **Provides:** `search`
