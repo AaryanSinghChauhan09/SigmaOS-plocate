@@ -1,6 +1,7 @@
 ## SigmaOS-plocate
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-plocate — Development Plan
 - [plocate_Wiki](plocate_Wiki.md) — SigmaOS-plocate Component Wiki
 
 ## Fleet
