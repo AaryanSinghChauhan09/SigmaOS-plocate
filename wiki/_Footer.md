@@ -1,0 +1,1 @@
+**SigmaOS-plocate** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-plocate) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-plocate/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
